@@ -15,7 +15,7 @@ Usually adapted from the reel's caption:
 1. Start from `THREADS.txt` (already compressed) or the first half of the Instagram caption.
 2. Keep the hook line and the core explanation, in full sentences, Pallav's voice.
 3. One concrete example or one practical step.
-4. "Educational, not financial advice." if money numbers appear.
+4. No "Educational, not financial advice." line (5 Dec 2026).
 5. End with the waitlist CTA. The box has no separate written rule for the Note CTA. Substack has no "bio" link, so "Join the waitlist in bio" reads oddly there; propose "Join the waitlist at quit9to5.in." for a Note and let Pallav confirm the wording in his review. Once he picks one, use it consistently.
 
 Length: short. Aim for the Threads length (under about 500 characters) unless Pallav asks for more.

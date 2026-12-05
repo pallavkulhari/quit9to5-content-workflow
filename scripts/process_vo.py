@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # Ported from the box's motion/reels/process_vo.py. Same algorithm; the per-reel script texts and paths are now inputs.
-# take1.mp3 -> vo.wav (pauses >min_sil trimmed to keep_sil (default 0.45s/0.34s; per-reel via --trim), loudnorm -15 LUFS) -> faster-whisper word times
+# take1.mp3 -> vo.wav (pauses >min_sil trimmed to keep_sil (default 0.45s/0.34s; per-reel via --trim); from reel 015 on,
+#   atempo=clamp(188/raw_wpm,1.0,1.25), pitch preserved, never asetrate; loudnorm -15 LUFS) -> faster-whisper word times
 #   -> aligned to the exact script words -> audio/timing.json + project/assets/captions.json   (local, $0)
 #
 # Usage:
 #   process_vo.py REEL [REEL ...] [--script-file FILE] [--model small.en]
-# REEL is a reel build folder (e.g. 005_toxic_hike_L2). Relative names are looked up in $Q9_REELS_DIR
+# REEL is a reel build folder (e.g. 005_toxic_hike_L2); its leading number decides the tempo (015 and up are sped up). Relative names are looked up in $Q9_REELS_DIR
 # (default: current directory). Each reel needs:
 #   REEL/audio/take1.mp3            the ElevenLabs take
 #   REEL/audio/script.txt           the exact approved voiceover as one paragraph (or pass --script-file)
@@ -23,6 +24,23 @@ ap.add_argument('--trim', nargs=2, type=float, metavar=('MIN_SIL','KEEP_SIL'), d
 args = ap.parse_args()
 min_sil, keep_sil = args.trim
 half = keep_sil / 2.0
+
+TARGET_WPM = 188.0
+TEMPO_MIN = 1.0
+TEMPO_MAX = 1.25
+
+
+def tempo_for(r, raw_dur=None, nwords=None):
+    """From reel 015 onward, target ~188 wpm (Pallav, 29 Nov 2026, after a fixed 1.1 left 015 short).
+    eleven_v4 has no speed setting, so use ffmpeg atempo (pitch preserved):
+    atempo = clamp(188 / raw_wpm, 1.0, 1.25). Do not speed reels 001-014. Never use asetrate."""
+    mm = re.match(r"^(\d+)_", os.path.basename(os.path.normpath(r)))
+    if not (mm and int(mm.group(1)) >= 15):
+        return 1.0
+    if not raw_dur or raw_dur <= 0 or not nwords:
+        return 1.0
+    raw_wpm = nwords / raw_dur * 60.0
+    return max(TEMPO_MIN, min(TEMPO_MAX, TARGET_WPM / raw_wpm))
 
 def strip_caption_quotes(tok):
     # Drop typographic/straight double quotes from caption-pill tokens; keep apostrophes.
@@ -59,7 +77,14 @@ for name in args.reels:
     end = min(dur, S[-1][0] + 0.3) if S and S[-1][1] >= dur - 0.01 else dur
     keep.append((cur, end))
     f = ''.join(f'[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS[s{i}];' for i, (a, b) in enumerate(keep))
-    f += ''.join(f'[s{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1,aresample=48000,loudnorm=I=-15:TP=-1.5:LRA=11[o]'
+    nwords = len(SCRIPT.split())
+    tempo = tempo_for(name, dur, nwords)
+    raw_wpm = (nwords / dur * 60.0) if dur else 0.0
+    post = f'concat=n={len(keep)}:v=0:a=1,aresample=48000'
+    if abs(tempo - 1.0) > 1e-6:
+        post += f',atempo={tempo:.6f}'  # pitch preserved; do not use asetrate
+    post += ',loudnorm=I=-15:TP=-1.5:LRA=11[o]'
+    f += ''.join(f'[s{i}]' for i in range(len(keep))) + post
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', src, '-filter_complex', f, '-map', '[o]', '-ar', '48000', '-ac', '2', out], check=True)
     pcm = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', out, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout, np.float32)
     segs, _ = m.transcribe(pcm, language='en', word_timestamps=True, beam_size=5)
@@ -73,7 +98,7 @@ for name in args.reels:
         for t in spoken.get(d, [norm(d)]): sp.append(t); own.append(i)
     hw = []; hown = []
     for j, w in enumerate(W):
-        n = norm(w['w']); parts = {'9to5': ['nine', 'to', 'five'], '925': ['nine', 'to', 'five'], 'ninetofive': ['nine', 'to', 'five']}.get(n, [n])
+        n = norm(w['w']); parts = {'9to5': ['nine', 'to', 'five'], '925': ['nine', 'to', 'five'], 'ninetofive': ['nine', 'to', 'five'], '9': ['nine'], '5': ['five']}.get(n, [n])
         for p in parts: hw.append(p); hown.append(j)
     sm = difflib.SequenceMatcher(a=sp, b=hw, autojunk=False)
     T = [None] * len(disp)
@@ -98,6 +123,7 @@ for name in args.reels:
     chunks = [{'s': c[0]['s'], 'e': c[-1]['e'], 'words': c} for c in C]
     json.dump({'duration': vd, 'whisper': W, 'words': words, 'chunks': chunks}, open(f"{A}/timing.json", 'w'), ensure_ascii=False, indent=0)
     json.dump(chunks, open(f"{R}/project/assets/captions.json", 'w'), ensure_ascii=False)
-    print(name, 'dur', round(vd, 2), 'whisper', len(W), 'script', len(disp), 'unmatched', miss)
+    print(name, 'dur', round(vd, 2), 'raw', round(dur, 2), 'trim', (min_sil, keep_sil), 'cuts', max(0, len(keep) - 1), 'tempo', round(tempo, 5),
+          'raw_wpm', round(raw_wpm, 1), 'out_wpm', round(nwords / vd * 60, 1), 'whisper', len(W), 'script', len(disp), 'unmatched', miss)
     print(' '.join(w['w'] for w in W))
     for c in chunks: print(f"  {c['s']:6.2f}-{c['e']:6.2f} " + ' '.join(w['t'] for w in c['words']))

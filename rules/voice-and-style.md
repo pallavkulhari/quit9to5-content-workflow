@@ -11,6 +11,9 @@
 
 Do:
 - Write coherent full sentences that follow from one another. Each line answers the question the previous line raised.
+- In reel voiceovers, **every line is a complete sentence**: no one-word or fragment lines ("Runway.", "Salary."), even for emphasis.
+- Make each reel **stand alone**: no book jargon, no coined framework names, nothing that assumes the viewer has read the book or seen an earlier reel.
+- Open a reel on a **concrete moment** the viewer recognises, then explain.
 - Define every concept before using it. Give the full context; never assume the reader already knows the idea.
 - Speak to one person ("you"). Use first person for proof ("When I quit my 9to5, people said I was ruining my career.").
 - Use concrete Indian anchors: ₹, lakh, salary, hike, EMI, manager, appraisal, Sunday-night dread.
@@ -35,11 +38,13 @@ The two reels Pallav called "perfect" (22 Nov 2026) are the reference for the ex
 
 Compare them with the rejected clipped drafts in the same folders (`SCRIPT.md`) to see the difference.
 
+Since 5 Dec 2026, do not copy their few fragment lines ("Runway.", "Salary.") or 004's quit-question opener when the reel could open on a concrete moment instead; see [content-rules.md](content-rules.md), section 9.
+
 ## Format-specific notes
 
 | Format | Voice note |
 |---|---|
-| Reel voiceover | Full sentences, spoken rhythm, at most two spoken numbers. `9to5` is written as "nine-to-five" only in the TTS input. |
+| Reel voiceover | Complete sentences only, spoken rhythm, at most two spoken numbers, no book jargon. `9to5` is written as "nine-to-five" only in the TTS input. |
 | Instagram / LinkedIn caption | Restates the idea as a claim in line 1, then explains more fully than the reel, with a worked example or 2–3 practical steps. |
 | Threads | The same explanation compressed to 500 characters or fewer. |
 | Blog | Personal hook in 1–3 lines, question H2s, the book framework introduced as "In my upcoming book, *Quit 9to5*, I…", a thought exercise at the end. |

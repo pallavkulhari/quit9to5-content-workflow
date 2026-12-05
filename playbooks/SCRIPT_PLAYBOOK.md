@@ -274,6 +274,23 @@ From reel 007 v5, the default Quit 9to5 voiceover is **Pallav v2** on ElevenLabs
 
 The approved 007 v5 script is [`reels/007_why_work/SCRIPT_v5.md`](./reels/007_why_work/SCRIPT_v5.md). Build folder: `reels/007_why_work_v5/`.
 
+From reel 009 onward, production uses the same voice with **stability 0.65** (not 0.5), similarity 0.9, no audio tags, no pause cuts, and loudnorm −15 LUFS.
+
+---
+
+## Voice speed from reel 015 (Pallav, 29 Nov 2026)
+
+From reel 015 onward, voiceovers should run about **10% faster in words per minute** than reels 012–014. Do not re-render or speed up 012, 013, or 014.
+
+Reels 012–014 (processed `vo.wav`, no pause cuts) sat at about 167–180 wpm (012: 179.5, 013: 177.4, 014: 166.7). A fixed `atempo=1.1` is not enough when a new take is naturally slower: reel 015's raw take was about 157 wpm, so 1.1× landed at 172 wpm, inside the old range. The target is therefore a **fixed pace of about 188 wpm** (about 10% above the 012–014 midpoint), not a fixed 1.1 multiplier.
+
+**Method:** `eleven_v4` has no `speed` voice setting. On 29 Nov 2026, `creative_get_model_schema` for `tts` / `eleven_v4` only listed `voice_id`, `language_code`, and voice_settings `stability` and `similarity`. Do not switch TTS models just to get a speed slider.
+
+Keep the same ElevenLabs settings used on 012–014: Pallav v2 (`<ELEVENLABS_ID>`), `eleven_v4`, `language_code en`, stability 0.65, similarity 0.9, no tags, one take. After the raw take, measure `raw_wpm` from the script word count and the raw duration, then apply ffmpeg **`atempo = clamp(188 / raw_wpm, 1.0, 1.25)`** (pitch is preserved). Do **not** use `asetrate` or any pitch shift. Then loudnorm −15 LUFS, with no pause cuts. Time captions on the sped-up `vo.wav`, not the raw take.
+
+`reels/process_vo.py` applies that formula automatically for reel folders numbered 015 and up, and leaves earlier reels at 1.0. Reel 015 was re-timed from the same raw take (no new TTS call) to about 188 wpm on 29 Nov 2026.
+
+
 ---
 
 ## Avatar and split layouts — CANCELLED (Pallav, 24 Nov 2026, 10:09 PM IST)

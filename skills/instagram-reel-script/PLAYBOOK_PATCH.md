@@ -1,4 +1,4 @@
-## Quit 9to5 patch (from `playbooks/SCRIPT_PLAYBOOK.md`, 20–22 Nov 2026)
+## Quit 9to5 patch (from `playbooks/SCRIPT_PLAYBOOK.md`, 20–22 Nov 2026, plus the 5 Dec 2026 reel rules)
 
 The skill above is generic and marks brand inputs as **[BRAND]**. For Quit 9to5, fill them in with the rules below. They come from Pallav's corrections recorded in the playbook. Where anything above disagrees, these rules win, and the playbook wins over both.
 
@@ -20,7 +20,7 @@ The skill above is generic and marks brand inputs as **[BRAND]**. For Quit 9to5,
 
 ### [BRAND] fact base and compliance
 - Claims come only from the book (`manuscript.md`, private, not included), published blog posts, or `blog/facts.md`. Never invent a personal story, statistic or quote. Label illustrative numbers as **EXAMPLE** on screen.
-- Number/money reels carry small on-screen fine print "Educational, not financial advice." (not spoken). Captions that give numbers end with it before the CTA.
+- No "Educational, not financial advice." line, on screen or in captions (5 Dec 2026; replaces the older fine-print rule).
 - At most two spoken numbers. Recheck the maths. Show exact figures on screen (₹19.2 lakh, not 19).
 
 ### [BRAND] length (from the 004/005 reference reels)
@@ -39,3 +39,13 @@ Copy from them: a hook that comes from the idea itself; the "let me tell you abo
 
 ### [BRAND] approval
 - A script is a draft until Pallav approves it ("Can be built"). Nothing is voiced, built or scheduled from an unapproved draft. See `rules/approval-gates.md`.
+
+### [BRAND] reel rules (recorded 5 Dec 2026, override everything above)
+- **Stand alone, no book jargon.** Write for a first-time viewer. No coined framework names, chapter titles or "in my book I call this"; explain the idea in plain words. The book is named only in the CTA.
+- **Concrete-moment opening.** The first line puts the viewer in a specific moment they recognise, not an abstract claim or a definition.
+- **Complete-sentence lines.** Every voiceover line is a full sentence; no one-word or fragment lines.
+- **Approved scripts word for word.** Voice, captions and on-screen text use the exact approved words (only `9to5` → "nine-to-five" in the TTS input).
+- **Voice speed.** From reel 015 on, about 188 wpm via ffmpeg `atempo` in `scripts/process_vo.py`; reel 014 and earlier unchanged.
+- **Review.** The reel goes to Pallav as a 540p mp4 attachment; captions one per message.
+- **No avatars, no memes.** Full-frame L2 motion only; no HeyGen, face panel, split layout or meme formats.
+- Full list: `rules/content-rules.md`, section 9.

@@ -2,6 +2,25 @@
 
 Dates are IST. Add an entry after every Saturday sync review (see [SYNC.md](SYNC.md)).
 
+## 2026-12-05: Saturday sync
+
+Changed
+- `playbooks/SCRIPT_PLAYBOOK.md` regenerated from the box (voice speed from reel 015, avatars cancelled, default voice Pallav v2).
+- New Quit 9to5 reel rules added as `rules/content-rules.md` section 9 and carried into `rules/voice-and-style.md`, `rules/approval-gates.md`, `docs/reels.md`, `docs/captions.md`, `docs/substack-notes.md`, `docs/memes.md`, `README.md`, the reel, caption, Note and carousel prompts, and `skills/instagram-reel-script/PLAYBOOK_PATCH.md` (the patch tail of the generated `SKILL.md` was rebuilt to match):
+  - each reel stands alone, with no book jargon (coined framework names, chapter titles); the book is named only in the CTA;
+  - open on a concrete moment the viewer recognises;
+  - every voiceover line is a complete sentence;
+  - approved scripts are kept word for word (only `9to5` → "nine-to-five" in the TTS input);
+  - voiceover about 10% faster after reel 014 (about 188 wpm from reel 015; 014 and earlier untouched);
+  - review reels go to Pallav as 540p mp4 attachments (ffmpeg command added to `docs/reels.md`);
+  - no avatars; no memes (`docs/memes.md` kept for history only); no "Educational, not financial advice." line anywhere;
+  - captions go to Pallav one per message.
+- `docs/reels.md` voice settings brought in line with the playbook: Pallav v2, `eleven_v4`, language `en`, stability 0.65, similarity 0.9, no audio tags, no pause cuts.
+- `scripts/process_vo.py` re-ported from upstream: from reel 015 (read from the folder number) it applies ffmpeg `atempo = clamp(188 / raw_wpm, 1.0, 1.25)` before loudnorm, pitch preserved and never `asetrate`; Whisper tokens "9" and "5" now align to "nine" and "five"; the printout adds raw duration, trim, cuts, tempo, raw and output wpm. The upstream hard-coded per-reel scripts and trim table were not ported (still `audio/script.txt` and `--trim`). `scripts/UPSTREAM.tsv` hash updated for this file only.
+
+Known leftovers
+- Generated files still carry superseded lines, to be fixed at the box source: the fine-print rule and S3 "name it" beat in `SCRIPT_PLAYBOOK.md`, the fine print in `COMMON_REEL_BRIEF.md` and the 004/005 examples. The curated rules say to ignore them.
+
 ## 2026-11-28: Saturday sync
 
 Changed

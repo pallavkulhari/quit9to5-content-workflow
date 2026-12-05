@@ -25,7 +25,7 @@ For each kept line give: the line; its source label (`book`, `LinkedIn` or `new 
 ### If mode = carousel
 Write a 6–10 slide explainer on one idea:
 - Slide 1: the hook, 4–7 words, plus a one-line subhead.
-- Middle slides: one statement (one highlighted word) plus a description of the one visual for each slide; one step of the explanation per slide, in Pallav's explaining voice; numbers appear on the slide that explains them, examples labelled; "Educational, not financial advice." on any slide with money numbers.
+- Middle slides: one statement (one highlighted word) plus a description of the one visual for each slide; one step of the explanation per slide, in Pallav's explaining voice; numbers appear on the slide that explains them, examples labelled; no "Educational, not financial advice." line.
 - Payoff slide: the takeaway, no new claim.
 - Last slide: book cover, "Coming soon", "Join the waitlist: link in bio".
 - Then an Instagram/LinkedIn caption per `docs/captions.md` and a Threads version of 500 characters or fewer.
