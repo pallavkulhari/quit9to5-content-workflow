@@ -13,7 +13,7 @@ Rules:
 - Text only, about 300–500 characters.
 - Keep the hook line and the core explanation in full, connected sentences, in Pallav's explaining first-person voice. Do not turn it into clipped fragments.
 - Keep exactly the same numbers and claims as the source; add nothing new.
-- "Educational, not financial advice." on its own line if money numbers appear.
+- No "Educational, not financial advice." line.
 - End with: "Join the waitlist at quit9to5.in." (unless Pallav has set a different Note CTA).
 - British spelling, no hashtags, no emojis, no em dashes, no "X, not Y".
 

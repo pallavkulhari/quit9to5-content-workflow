@@ -1,5 +1,5 @@
 # repo_path	source_path (env vars expanded by sync_from_box.sh)	sha256 of the source when it was last ported
-scripts/process_vo.py	$Q9_REELS_DIR/process_vo.py	453a661be7a4201070270c93307f5d51281f1e021301c4068fecf74f31788af6
+scripts/process_vo.py	$Q9_REELS_DIR/process_vo.py	b5cf1d28823b5f37909718275672d26473c46dea10a6ef0051e9f5167cc499ab
 scripts/splice_cta.py	$Q9_REELS_DIR/splice_cta.py	bb9ae61ff77ac5c414f61c30c269d921fb4177a073bf6160b4838af0f940d28c
 scripts/sheet.py	$Q9_REELS_DIR/sheet.py	ccf79bb99d046d53dec722dd332887187fbf7f3b27588d4b8a7c1563416ed97c
 scripts/run_agy.sh	$Q9_REELS_DIR/run_agy.sh	21658d107ce57e13e8fd7f3af8e1205693f769e0d44e097118d9e8bd00140478

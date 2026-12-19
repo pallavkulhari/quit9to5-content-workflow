@@ -29,7 +29,7 @@ It is a playbook with scripts and examples. It is not a copy of the working box:
 | Blog post (beehiiv, Substack) | [docs/blog.md](docs/blog.md) | [prompts/blog-post.md](prompts/blog-post.md) |
 | Substack Notes | [docs/substack-notes.md](docs/substack-notes.md) | [prompts/substack-note.md](prompts/substack-note.md) |
 | Carousels and cards | [docs/carousels-and-cards.md](docs/carousels-and-cards.md) | [prompts/carousel-or-cards.md](prompts/carousel-or-cards.md) |
-| Memes | [docs/memes.md](docs/memes.md) | |
+| Memes (stopped 5 Dec 2026, history only) | [docs/memes.md](docs/memes.md) | |
 | Cross-posting | [docs/crossposting.md](docs/crossposting.md) | |
 
 4. Reference material:
@@ -46,12 +46,12 @@ flowchart TD
     A[Idea list<br/>playbooks/APPROVED_IDEAS.md] -->|Pallav picks| B[Script draft<br/>Claude or Gemini, 004/005 style]
     B --> C{Pallav approves script?}
     C -- no, feedback --> B
-    C -- "yes ('Can be built')" --> D[Voice<br/>ElevenLabs Pallav clone, eleven_v4]
-    D --> E[process_vo.py<br/>vo.wav + word-timed captions.json]
+    C -- "yes ('Can be built')" --> D[Voice<br/>ElevenLabs Pallav v2, eleven_v4<br/>approved script word for word]
+    D --> E[process_vo.py<br/>vo.wav, ~188 wpm from reel 015<br/>+ word-timed captions.json]
     E --> F[L2 Hyperframes build<br/>P1 agy gemini-4-neon-high, P2 Claude Code + Hyperframes]
     F --> G[QA<br/>timing, captions, loop, CTA, zones]
     G -- fix --> F
-    G --> H[Review preview to Pallav<br/>small 9:16 preview, caption in its own message]
+    G --> H[Review preview to Pallav<br/>540p mp4 attachment, captions one per message]
     H -- changes --> F
     H -->|Pallav says 'schedule'| I[Drive upload, link-shared<br/>verify public download]
     I --> J[Buffer: Instagram reel, LinkedIn, Threads<br/>2 PM / 7 PM IST]
@@ -62,14 +62,12 @@ flowchart TD
       P2[Substack Notes<br/>text-only, matching social slot]
       P3[Captions<br/>IG / LinkedIn / Threads]
       P4[Carousels and cards<br/>a carousel can replace the 2nd daily reel]
-      P5[Memes]
       P6[Cross-posting<br/>blog to Substack, X Article drafts]
     end
     P1 --> K
     P2 --> K
     P3 --> J
     P4 --> J
-    P5 --> J
     P6 --> K
 ```
 
