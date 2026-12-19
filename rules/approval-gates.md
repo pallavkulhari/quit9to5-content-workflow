@@ -22,6 +22,10 @@ A Substack *post* is not covered by the blog exception. New Substack posts need 
 
 "Both perfect", "looks great", "love it" or "approved the cuts" are **not** schedule instructions. On 22 Nov 2026 Pallav called reels 004 and 005 "perfect" and they were deliberately not scheduled until he separately approved scheduling. He must say "schedule".
 
+## Cards
+
+- Send Pallav the card text (headline, body, caption) first for approval; design or render the card images only after he approves the text, so no time or tokens are wasted on rejected designs (8 Dec 2026).
+
 ## Buffer
 
 - Never schedule Buffer content without his explicit picks: which item, which channels, which slot.
@@ -31,14 +35,15 @@ A Substack *post* is not covered by the blog exception. New Substack posts need 
 ## How to present work for review
 
 - **One item at a time.** Show posts one by one, not as a dump.
-- **Each caption in its own review message.** Do not bundle the Instagram, LinkedIn, Threads and Substack texts into one message; send each as its own message so Pallav can reply to each.
-- **Reels: a 9:16 preview.** Send a small review preview (the box used a 540p copy under 8 MB) and optionally a contact sheet (`scripts/sheet.py`).
+- **Captions one per message.** Do not bundle the Instagram, LinkedIn, Threads and Substack texts into one message; send each caption as its own message so Pallav can reply to each.
+- **Reels: a 540p mp4 attachment.** Attach the review preview as a 540×960 mp4 file (under about 8 MB) to the review message; not a Drive link. A contact sheet (`scripts/sheet.py`) may go alongside it, never instead of it.
 - **Never send full posting-quality mp4s in chat.** The posting copy goes to Drive, not into the chat. Small review previews only.
 - Say clearly what state each item is in: draft, approved, built, uploaded, scheduled, live.
 
 ## Changes after approval
 
-- If you change an approved script, caption or render in any way that matters (words, numbers, claims, CTA), it needs approval again.
+- **Approved scripts are kept word for word.** Voice, captions and on-screen text use the exact approved words; the only exception is writing `9to5` as "nine-to-five" in the TTS input. Any wording change, however small, goes back to Pallav first.
+- If you change an approved caption or render in any way that matters (words, numbers, claims, CTA), it needs approval again.
 - Never edit, delete or re-time something already live or scheduled without telling Pallav first and getting his OK. For a live blog post, report the issue and the exact fix before touching it.
 
 ## Paid services

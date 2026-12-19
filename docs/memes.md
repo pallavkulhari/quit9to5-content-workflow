@@ -1,4 +1,6 @@
-# Memes
+# Memes (stopped)
+
+> **No memes for Quit 9to5** (recorded 5 Dec 2026). Do not make, propose or schedule memes, and do not use meme templates or formats inside reels. This page is kept for history only; see [rules/content-rules.md](../rules/content-rules.md), section 9.
 
 Memes are the third content pillar after book cards and reels (research written 21 Oct 2026). They earn reach with relatable Indian office humour and plug the book only occasionally. Every meme batch has so far been "unscheduled, awaiting Pallav's picks": nothing posts without his pick.
 

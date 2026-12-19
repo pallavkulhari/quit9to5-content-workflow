@@ -14,7 +14,7 @@ Structure (as in 004 and 005):
 3. **Add value the video had no room for:** the worked example in full ("Here's an example, not a target…"), or a "How to calculate yours:" list of 2–3 practical steps with `→` arrows, or the nuance ("Growth discomfort is different…").
 4. **One first-person line** if the source supports it ("When I quit, I had a runway of roughly three years.").
 5. **Close with a question or reframe** the reader keeps ("So before you quit, don't ask 'do I have enough?' Ask 'how long is my runway?'").
-6. **"Educational, not financial advice."** on its own line if there are money numbers.
+6. **No financial-advice line** (5 Dec 2026): do not add "Educational, not financial advice."
 7. **The CTA as the last line:** "My book Quit 9to5 is coming out soon. Join the waitlist in bio."
 
 Rules:
@@ -41,7 +41,7 @@ See [substack-notes.md](substack-notes.md). Usually the Threads text or a trimme
 
 ## Review
 
-Each caption goes to Pallav in **its own message** (Instagram/LinkedIn, then Threads, then the Note). Nothing is scheduled until he says "schedule".
+Captions go to Pallav **one per message** (Instagram/LinkedIn, then Threads, then the Note), never bundled. Nothing is scheduled until he says "schedule".
 
 ## Checklist
 
@@ -49,7 +49,7 @@ Each caption goes to Pallav in **its own message** (Instagram/LinkedIn, then Thr
 - [ ] Explains the concept fully, in full sentences
 - [ ] Adds a worked example or practical steps beyond the reel
 - [ ] Numbers identical to the reel and rechecked; example labelled
-- [ ] "Educational, not financial advice." when numbers appear
+- [ ] No "Educational, not financial advice." line
 - [ ] Ends with the exact CTA
 - [ ] Threads version 500 characters or fewer
 - [ ] No hashtags, links, em dashes or banned patterns

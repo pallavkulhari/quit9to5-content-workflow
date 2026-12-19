@@ -37,9 +37,10 @@ COMMON_REEL_BRIEF.md      L2 rules (copy: playbooks/COMMON_REEL_BRIEF.md)
 
 Use [prompts/script-reel-claude.md](../prompts/script-reel-claude.md) or [prompts/script-reel-gemini.md](../prompts/script-reel-gemini.md). The method is [skills/instagram-reel-script/SKILL.md](../skills/instagram-reel-script/SKILL.md), and the rulebook is [playbooks/SCRIPT_PLAYBOOK.md](../playbooks/SCRIPT_PLAYBOOK.md); where they disagree, the playbook wins.
 
-What a good script does (from the 21–22 Nov rules):
-- **Hook from the idea itself.** A quit opener only if the topic leads there.
-- **Explains out loud** in coherent full sentences ("Let me tell you about…"), defining each concept before applying it.
+What a good script does (from the 21–22 Nov rules and the 5 Dec additions in [rules/content-rules.md](../rules/content-rules.md), section 9):
+- **Stands alone**, with no book jargon: no coined framework names or chapter titles; the book is named only in the CTA.
+- **Opens on a concrete moment** the viewer recognises, from the idea itself. A quit opener only if the topic leads there.
+- **Explains out loud** in complete sentences ("Let me tell you about…"), defining each concept before applying it. No fragment lines.
 - **One chain of thought**: each line answers the question the previous one raised. Write the chain check.
 - **One open loop**, set in the first few seconds and paid off after about 70% of the runtime.
 - **At most two spoken numbers**; other figures on screen; maths rechecked; examples labelled.
@@ -54,20 +55,24 @@ Deliverable in `NNN_slug/SCRIPT.md`: the one-sentence idea and sources; a beat t
 
 - Send the clean voiceover (and the beat idea) for review. Expect rewrites: 004 went through two versions, 005 through three before "Can be built".
 - On approval, save the exact approved text as `SCRIPT_APPROVED.md` (or `SCRIPT_vN_voiceover.md`) with the date and his words.
+- From then on the script is **kept word for word**: `audio/script.txt`, the captions and the on-screen text use the exact approved words. Any change goes back to Pallav.
 - Nothing is voiced or built from an unapproved draft.
 
 ## 4. Voice (ElevenLabs clone)
 
-Settings used for 004 and 005:
+Current settings (playbook, 25 Nov 2026 and reel 009 onward):
 
 | Setting | Value |
 |---|---|
-| Voice | Pallav's clone (`ELEVENLABS_VOICE_ID`, from Pallav) |
+| Voice | Pallav v2 (`ELEVENLABS_VOICE_ID`, from Pallav) |
 | Model | `eleven_v4` |
-| Language code | `hi` |
+| Language code | `en` |
 | Similarity | 0.9 |
-| Stability | 0.5 |
+| Stability | 0.65 |
+| Audio tags | none |
 | Takes | 1 |
+
+Reels 004 and 005 used the older clone with language `hi` and stability 0.5; do not use those unless Pallav asks.
 
 - Input is the exact approved script. Write `9to5` as "nine-to-five" in the TTS input only; captions keep `9to5`.
 - On the box the take was generated through the ElevenLabs MCP connector (a creative flow node; one generation). From elsewhere, use the same connector or the ElevenLabs text-to-speech API with the settings above. Never retry a generation call blindly: each call is a new charge.
@@ -81,7 +86,9 @@ export Q9_REELS_DIR=/path/to/reels
 python3 scripts/process_vo.py NNN_slug_L2
 ```
 
-It trims pauses longer than 0.45 s to 0.34 s, loudness-normalises to −15 LUFS (`audio/vo.wav`, 48 kHz stereo), transcribes with faster-whisper (`small.en`) for word times, aligns them to the exact script words, and writes `audio/timing.json` and `project/assets/captions.json` (chunks of at most 4 words / 24 characters, split at punctuation).
+It trims pauses longer than 0.45 s to 0.34 s (current reels use no pause cuts: pass `--trim 99 0.55`), speeds up reels 015 and later (below), loudness-normalises to −15 LUFS (`audio/vo.wav`, 48 kHz stereo), transcribes with faster-whisper (`small.en`) for word times, aligns them to the exact script words, and writes `audio/timing.json` and `project/assets/captions.json` (chunks of at most 4 words / 24 characters, split at punctuation).
+
+**Voice speed from reel 015 (Pallav, 29 Nov 2026):** voiceovers run about 10% faster than reels 012–014, a fixed target of about **188 wpm**. `eleven_v4` has no speed setting, so `process_vo.py` measures the raw take (`raw_wpm` = script words ÷ raw duration) and applies ffmpeg `atempo = clamp(188 / raw_wpm, 1.0, 1.25)`, pitch preserved, never `asetrate`. It reads the reel number from the folder name (`015_slug_L2` and up); folders numbered 014 or lower stay at 1.0. Do not re-render or speed up 014 or earlier. Captions are timed on the sped-up `vo.wav`. Check `tempo` and `out_wpm` in the printout.
 
 Check the printout: `unmatched` should be 0 or close to it, and the Whisper text should match the script. If Whisper mishears a word:
 - First try an isolated-clip transcription of just that word (005's "Salary." was missed by the full-file pass but read correctly in isolation; no retake was needed).
@@ -107,13 +114,15 @@ Light-theme kinetic type with **one polished illustrated object per beat**:
 
 **End card (CTA):** tilted book cover with shadow and warm halo, "Coming soon.", red pill "Join the waitlist → link in bio". No URL anywhere.
 
-**Fine print:** money-number reels carry "Educational, not financial advice." small (Inter 600, 26 px, ink at 55%) at x 90, y ≈ 1132. No music. British spelling.
+**No financial-advice line** (5 Dec 2026): no "Educational, not financial advice." fine print, even on money-number reels. The 004/005 briefs and `COMMON_REEL_BRIEF.md` still describe it; leave it out. No music. British spelling.
+
+**No avatars, no memes:** full-frame L2 motion graphics only. No HeyGen, face panel or split layout, and no meme templates or meme formats.
 
 ### Prepare the build folder
 
 1. `NNN_slug_L2/ref_L2/`: copy from the previous approved build (L2 reference frames, `COMMON_BRIEF.md`, `frames_index.html`).
 2. `project/`: `hyperframes.json`, `package.json`, `meta.json`; `assets/` with `vo.wav`, `captions.json`, `captions4.js` (in [scripts/l2_reference/](../scripts/l2_reference/)), `gsap.min.js` (from the `gsap` npm package), the fonts (Inter Tight, Inter, Caveat) and `book_cover.jpeg`; `tools_ref/` with the latest approved build's `art.py` and `build.py`.
-3. Write `BRIEF.md` in the shape of [examples/005_toxic_hike/L2_BRIEF.md](../examples/005_toxic_hike/L2_BRIEF.md): duration D (the `vo.wav` length plus roughly 1.3–2.2 s so the end card can hold: 44.66 → 46.0 s for 004, 55.79 → 58.0 s for 005), the recurring object family, the fine-print rule, the exact numbers allowed on screen, then one numbered beat per spoken sentence with its start time from `captions.json`, the statement text, the object and each timed motion.
+3. Write `BRIEF.md` in the shape of [examples/005_toxic_hike/L2_BRIEF.md](../examples/005_toxic_hike/L2_BRIEF.md): duration D (the `vo.wav` length plus roughly 1.3–2.2 s so the end card can hold: 44.66 → 46.0 s for 004, 55.79 → 58.0 s for 005), the recurring object family, "no fine print", the exact numbers allowed on screen, then one numbered beat per spoken sentence with its start time from `captions.json`, the statement text, the object and each timed motion.
 
 ### Build it
 
@@ -153,24 +162,30 @@ The builder extracts stills at the middle and end of every beat (`ffmpeg -y -ss 
 - [ ] `ffprobe final.mp4`: 1080×1920, has audio, duration D.
 - [ ] Frame at t = 0 already shows the hook object (no blank fade-in).
 - [ ] Every beat: statement plus one illustrated object; nothing clipped, cramped, text-only or off-palette.
-- [ ] Nothing in the y 1170–1250 gap; nothing overlapping the caption pill; fine print (if any) above the pill.
-- [ ] Captions: exact script words; the highlighted word matches the voice (spot-check against `timing.json`); the CTA is word for word.
+- [ ] Nothing in the y 1170–1250 gap; nothing overlapping the caption pill; no "not financial advice" fine print.
+- [ ] No avatar, face panel or meme format anywhere.
+- [ ] Captions: exact approved script words, word for word; the highlighted word matches the voice (spot-check against `timing.json`); the CTA is word for word.
 - [ ] Each object/number lands on its spoken word (±0.15 s).
 - [ ] On-screen numbers exactly as briefed, with the EXAMPLE stamp where needed.
 - [ ] Loop: the last teaching beat mirrors frame 1; the end card holds still about 1.5–2 s.
 - [ ] End card: cover, "Coming soon.", "Join the waitlist → link in bio"; no URL anywhere.
 - [ ] No music.
+- [ ] Reel 015 or later: the voiceover is at about 188 wpm (`out_wpm` in the `process_vo.py` printout).
 
 Make a contact sheet for the record and the review message:
 ```bash
 python3 scripts/sheet.py NNN_slug_L2 0.05,3.0,8.5,14,20,26,33,40,47,52,57.5 sheet.png
 ```
 
-Then make the posting copy: remux `final.mp4` with `-movflags +faststart` (stream copy) to `../NNN_slug_L2.mp4` and record its sha256, size and duration in `NOTES.md`. Make a small review preview (a 540p copy under 8 MB).
+Then make the posting copy: remux `final.mp4` with `-movflags +faststart` (stream copy) to `../NNN_slug_L2.mp4` and record its sha256, size and duration in `NOTES.md`. Make the review preview, a 540p mp4 under about 8 MB:
+```bash
+ffmpeg -y -i final.mp4 -vf scale=540:960 -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k -movflags +faststart ../NNN_slug_L2_540p.mp4
+```
 
 ## 8. Review preview to Pallav
 
-- Send the small 9:16 review preview (never the posting mp4), the contact sheet if useful, and each caption **in its own message** (Instagram/LinkedIn caption, Threads text, and the Substack Note if one is planned).
+- Send the reel as a **540p mp4 attachment** (`NNN_slug_L2_540p.mp4`), never the posting mp4 and never only a link. Add the contact sheet if useful.
+- Then the captions, **one per message** (Instagram/LinkedIn caption, Threads text, and the Substack Note if one is planned).
 - State the proposed slot (2 PM or 7 PM IST, which date).
 - Wait. "Perfect" is not "schedule".
 

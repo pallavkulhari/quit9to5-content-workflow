@@ -20,7 +20,7 @@ Write three texts:
    - Add value the reel had no room for: the full worked example ("Here's an example, not a target…") or "How to calculate yours:" with 2–3 `→` steps, or the nuance.
    - At most one first-person line, only if the sources support it.
    - A closing question or reframe.
-   - "Educational, not financial advice." on its own line if money numbers appear.
+   - No "Educational, not financial advice." line.
    - Last line exactly: "My book Quit 9to5 is coming out soon. Join the waitlist in bio."
    - No hashtags, no links, no emojis, no em dashes. British spelling ("50 per cent").
 2. **Threads**: the same idea compressed to **500 characters or fewer**, same CTA last. Report the character count.
@@ -28,4 +28,4 @@ Write three texts:
 
 Rules: every number must match the reel exactly; add no claim beyond the voiceover and the sources; no "X, not Y" constructions.
 
-Output each text in its own fenced block with a heading, so each can be sent to Pallav as a separate review message.
+Output each text in its own fenced block with a heading, so each can be sent to Pallav one caption per message.

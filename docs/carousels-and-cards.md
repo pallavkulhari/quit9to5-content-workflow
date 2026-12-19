@@ -27,7 +27,7 @@ Style (from [playbooks/style-study.md](../playbooks/style-study.md)): one idea p
 
 **Hard gates (fail any = reject):** G1 relatable to an ordinary Indian salaried person; G2 logically airtight on first read; G3 closes the loop ("okay, so what do I do?" is answered). Standing rules: introduce every concept before using it; every card answers "so what?".
 
-Workflow: draft about 25 candidates → review harshly as Pallav would ("would a Pune IT employee nod on first read?") → keep the best 10 → render → open every card at full size and check wrapping, overlaps and crispness → report each line with its source, why it passes, and the rejects with reasons → Pallav picks → approved cards are copied to the final folder.
+Workflow: draft about 25 candidates → review harshly as Pallav would ("would a Pune IT employee nod on first read?") → keep the best 10 → report each line with its source, why it passes, and the rejects with reasons, and send Pallav the kept card texts (headline, body, caption) for approval first (rule from 8 Dec 2026) → Pallav picks → design/render the card images only after he approves the text → open every card at full size and check wrapping, overlaps and crispness → approved cards are copied to the final folder.
 
 Captions for cards: add something the card doesn't say and end on an action or payoff. No hashtags, no em dashes. Waitlist link per the link-in-5 counter.
 
