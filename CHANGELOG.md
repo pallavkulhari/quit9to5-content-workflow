@@ -2,6 +2,13 @@
 
 Dates are IST. Add an entry after every Saturday sync review (see [SYNC.md](SYNC.md)).
 
+## 2026-12-26: Saturday sync
+
+Changed
+- Recorded Pallav's 19 Dec 2026 topic-fit rule for Quit 9to5 Instagram cards and posts: every card and post must be visibly and unmistakably about 9to5 jobs, quitting a 9to5, or building an independent career beyond it, and generic self-help or productivity lines must not be pulled out of context from the book, even if verbatim. Added in `docs/carousels-and-cards.md`, `rules/content-rules.md` (section 10), `rules/approval-gates.md` and `prompts/carousel-or-cards.md`.
+- Recorded Pallav's 19 Dec 2026 editorial-quality rule for autonomous Quit 9to5 drafts: never low-effort filler; generate and benchmark candidates with the installed Anti-gravity, Claude and ChatGPT CLIs and compare which is actually good. Autonomous Instagram posting is not enabled. Added in the same four files.
+- The sync script regenerated nothing. No newly approved reel scripts or captions, and no new pipelines, were added this week.
+
 ## 2026-12-19: Saturday sync
 
 Changed

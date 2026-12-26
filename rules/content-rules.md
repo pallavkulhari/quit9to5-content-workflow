@@ -83,3 +83,8 @@ Pallav's rules from 28 Nov 2026 onward. They override older lines in the generat
 8. **No memes.** Do not make, propose or schedule memes for Quit 9to5, and do not use meme templates or meme formats inside reels. [docs/memes.md](../docs/memes.md) is kept for history only.
 9. **No financial-advice line.** See section 5.
 10. **Captions go one per message.** Send each caption (Instagram/LinkedIn, Threads, Substack Note) to Pallav as its own message, one caption per message, so he can reply to each.
+
+## 10. Instagram cards and autonomous drafts (19 Dec 2026)
+
+- **Unmistakably about Quit 9to5:** every Quit 9to5 Instagram card and post must be visibly and unmistakably about 9to5 jobs, quitting a 9to5, or building an independent career beyond it. Never pull generic self-help or productivity lines (such as a cheap-dopamine or screen-time line) out of context from the book. A line can be verbatim from the book and still fail if, on its own, it reads like generic self-help rather than Quit 9to5.
+- **High editorial bar for autonomous drafts:** autonomous Quit 9to5 content must meet a high editorial quality bar and must never be low-effort filler. When drafting autonomous Instagram content, generate and benchmark candidates with the installed Anti-gravity, Claude and ChatGPT CLIs, then compare which is actually good. If a CLI cannot be reached, ask before treating the benchmark as complete. Autonomous Instagram posting is not enabled.

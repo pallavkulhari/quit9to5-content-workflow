@@ -19,6 +19,8 @@ Each line:
 - logically airtight on first read;
 - closes the loop: the reader knows what to do or think next; the payoff is in the last 3–6 words;
 - introduces any concept before using it;
+- visibly and unmistakably about 9to5 jobs, quitting a 9to5, or building an independent career beyond it; never pull generic self-help or productivity lines (such as cheap-dopamine or screen-time lines) out of context from the book, even if verbatim (19 Dec 2026);
+- a high editorial quality bar, with no low-effort filler (19 Dec 2026);
 - no "X, not Y", no "It's not X, it's Y", no "You don't need X. You need Y", no em dashes, no AI cadence, no poster slogans, no textbook definitions.
 For each kept line give: the line; its source label (`book`, `LinkedIn` or `new (ch X idea)`); a one-line reason it passes the gates; a caption that adds something the card doesn't say and ends on an action or payoff. Then list the rejects with reasons.
 Send the kept card texts (headline, body, caption) to Pallav for approval before any image is designed or rendered.

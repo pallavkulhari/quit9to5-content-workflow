@@ -25,6 +25,8 @@ A Substack *post* is not covered by the blog exception. New Substack posts need 
 ## Cards
 
 - Send Pallav the card text (headline, body, caption) first for approval; design or render the card images only after he approves the text, so no time or tokens are wasted on rejected designs (8 Dec 2026).
+- Every Quit 9to5 Instagram card and post must be visibly and unmistakably about 9to5 jobs, quitting a 9to5, or building an independent career beyond it. Reject generic self-help or productivity lines pulled out of context from the book, even if the line is verbatim (19 Dec 2026).
+- Autonomous Instagram posting is not enabled. Autonomous drafts must meet a high editorial quality bar and must never be low-effort filler. When drafting them, generate and benchmark candidates with the installed Anti-gravity, Claude and ChatGPT CLIs, and compare which is actually good. If a CLI cannot be reached, ask before treating the benchmark as complete (19 Dec 2026).
 
 ## Buffer
 

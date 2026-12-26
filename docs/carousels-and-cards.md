@@ -27,6 +27,9 @@ Style (from [playbooks/style-study.md](../playbooks/style-study.md)): one idea p
 
 **Hard gates (fail any = reject):** G1 relatable to an ordinary Indian salaried person; G2 logically airtight on first read; G3 closes the loop ("okay, so what do I do?" is answered). Standing rules: introduce every concept before using it; every card answers "so what?".
 
+- **Unmistakably Quit 9to5 (19 Dec 2026):** every Instagram card and post must be visibly and unmistakably about 9to5 jobs, quitting a 9to5, or building an independent career beyond it. Never pull generic self-help or productivity lines (such as cheap-dopamine or screen-time lines) out of context from the book. A line can be verbatim from the book and still fail if, on its own, it reads like generic self-help rather than Quit 9to5.
+- **Quality bar for autonomous drafts (19 Dec 2026):** autonomous Quit 9to5 content must meet a high editorial quality bar and must never be low-effort filler. When drafting autonomous Instagram content, generate and benchmark candidates with the installed Anti-gravity, Claude and ChatGPT CLIs, then compare which is actually good. If a CLI cannot be reached, ask before treating the benchmark as complete. Autonomous Instagram posting is not enabled.
+
 Workflow: draft about 25 candidates → review harshly as Pallav would ("would a Pune IT employee nod on first read?") → keep the best 10 → report each line with its source, why it passes, and the rejects with reasons, and send Pallav the kept card texts (headline, body, caption) for approval first (rule from 8 Dec 2026) → Pallav picks → design/render the card images only after he approves the text → open every card at full size and check wrapping, overlaps and crispness → approved cards are copied to the final folder.
 
 Captions for cards: add something the card doesn't say and end on an action or payoff. No hashtags, no em dashes. Waitlist link per the link-in-5 counter.
